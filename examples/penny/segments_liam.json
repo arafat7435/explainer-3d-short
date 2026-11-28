@@ -1,0 +1,42 @@
+[
+ {
+  "line": "If you dropped a penny off a skyscraper, some people think it would hit the ground hard enough to crack someone's skull.",
+  "start": 0.0,
+  "end": 5.715,
+  "start_frame": 0,
+  "end_frame": 173,
+  "frames": 173
+ },
+ {
+  "line": "And without air, that fear would make sense, because the falling coin would keep speeding up until it reached around two hundred miles per hour.",
+  "start": 5.751,
+  "end": 13.034,
+  "start_frame": 173,
+  "end_frame": 392,
+  "frames": 219
+ },
+ {
+  "line": "But the air pushes back, and since a penny is flat and light, it stops gaining speed after only about fifty feet, fluttering down at roughly twenty-five miles per hour.",
+  "start": 13.061,
+  "end": 23.011,
+  "start_frame": 392,
+  "end_frame": 693,
+  "frames": 301
+ },
+ {
+  "line": "So if it landed on your head, it would just feel like a flick.",
+  "start": 23.116,
+  "end": 26.089,
+  "start_frame": 693,
+  "end_frame": 786,
+  "frames": 93
+ },
+ {
+  "line": "But a falling pen is a different story, because some can drop point first, just like an arrow.",
+  "start": 26.199,
+  "end": 31.282,
+  "start_frame": 786,
+  "end_frame": 939,
+  "frames": 153
+ }
+]
