@@ -31,6 +31,7 @@ The style reference is a channel studied privately (4 shorts frame by frame + 5 
 |---|---|
 | Topic, script, voice, pace, captions, sound | `references/SCRIPT_VOICE_AUDIO.md` |
 | Look of the channel (measured numbers) | `references/STYLE_BIBLE.md`, then `references/STYLE_MEASURED.md` for detail |
+| **Current (2025-26) channel style: faster camera, follow-throughs, MetaHuman acting, emissive highlights** | `references/STUDY_SET2.md` + `references/images/set2/` - read before planning shots; the penny short matches the older, slower style |
 | Shot structure of real examples, frame by frame | `references/SHOT_BY_SHOT.md`, sheets in `references/sheets/` |
 | Camera moves, framing, easing, transitions | `references/CAMERA.md` |
 | People: build, skin, hair, faces, acting, light rig | `references/CHARACTERS.md` |
