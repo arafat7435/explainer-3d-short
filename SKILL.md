@@ -26,6 +26,17 @@ The style reference is a channel studied privately (4 shorts frame by frame + 5 
 - English, ~30-40 s, ElevenLabs voice the user picks after an audition.
 - Run a strict reviewer subagent on test frames before every full render and on the final video.
 
+## CurioFrame production preferences
+
+- Aim for 35–40 seconds unless the brief specifies another length. Open on one short question and show the physical event it describes on the first spoken line.
+- A supplied narration or selected voice takes priority over the audition workflow below. Time actions and caption phrases against the actual recording. Move the camera keyframes or re-render the affected passage to fix sync. Preserve natural playback speed. Confirm a voice substitution with the user before treating it as final.
+- Reveal a mechanism inside the original subject. Keep the IV dressing in view as the forearm reveals the vein, or keep the earcup visible as its shell reveals the microphone and driver. Track highlights to the moving anatomy or components. Show the initiating event, the response, then its perceptible result.
+- Ease the camera toward a specific visible target during each handoff. Inspect the midpoint as well as both endpoints at phone size. A move from wrist to head should follow the arm and shoulder and reach the head on the relevant word.
+- Give each person a distinct silhouette and a reaction with a visible onset and release. Inspect shoulder, elbow, wrist, fingers and prop contact during reach, hold and release. Check lighting on faces and hands in the final framing.
+- For CurioFrame shorts, place the existing channel wordmark on a believable object such as an IV dressing or earcup. Review its size, perspective and legibility in the encoded video.
+- When the effect is audible, synchronize the demonstration with the picture. For active noise cancellation, let viewers hear the steady rumble diminish at the listener’s ear while a different cabin sound remains audible.
+- Review the actual captioned export with sound. When revising a short, reuse approved frames and the supplied mix wherever possible, then check both boundaries of each replacement shot.
+
 ## Step table (read the right file before each step)
 | Step | Read |
 |---|---|
