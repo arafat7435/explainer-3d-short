@@ -1,0 +1,4 @@
+shot,start,end,cue,hold,cue_text,action,camera
+S1,0,75,36,65,air enters,Air trails converge at the fan,Push from cowling to inlet
+S2,75,150,101,138,around the core,The outer stream follows the bypass duct,Arc to the side and keep the rim in view
+S3,150,210,179,201,forward,The plane accelerates past the runway lights,Track with the wing and ease wide

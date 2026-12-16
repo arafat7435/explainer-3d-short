@@ -1,0 +1,8 @@
+actor,start,end,role,source
+lead,0,53,travel,travel_01
+lead,45,120,dodge,dodge_02
+left,28,74,incoming,entry_01
+right,41,80,incoming,entry_02
+back,55,94,incoming,entry_01
+lead,111,156,travel,travel_01
+right,151,240,reaction,look_03

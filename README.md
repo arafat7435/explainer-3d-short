@@ -1,10 +1,17 @@
-# Explainer 3D Short (Claude skill)
+# Explainer 3D Short
 
-Makes 30-40 s vertical realistic-3D explainer shorts in the style of the big 3D-explainer channels: one curious
-question, a calm narrator, big white captions, semi-realistic people and props in a clean bright world, a camera that
-glides from wide to macro. Built entirely by Claude with Blender, ElevenLabs and ffmpeg - no AI video generator.
+A Blender production skill for narrated vertical explainers, incident reconstructions and cinematic action. Start with a short shot plan, check a low-resolution animatic against its cues, then render the approved motion and lighting. The original penny short remains a worked example.
 
-Proven on **"Can A Coin Dropped From A Skyscraper Kill You?"** (31.8 s), after 3 strict reviewer rounds and client notes.
+## Try the timing check
+
+Run these examples from the repository root with Python 3.9 or later. Neither needs assets, credentials or Blender.
+
+```sh
+python3 templates/tools/shot_check.py examples/blocking/shots.csv --fps 30
+python3 templates/tools/shot_check.py examples/blocking/ensemble.csv --fps 60 --moves examples/blocking/moves.csv
+```
+
+The first plan runs for seven seconds. The second demonstrates a three-person overlap at frame 55. See [shot planning](references/SHOT_PLANNING.md) for preview sheets and export checks, and [ensemble motion](references/ENSEMBLE_MOTION.md) for Mixamo, retargeting, foot placement, facial acting, camera coverage and sound design. Bring your own licensed assets and animation clips.
 
 ## Contents
 | Path | What it is |
@@ -28,11 +35,10 @@ Proven on **"Can A Coin Dropped From A Skyscraper Kill You?"** (31.8 s), after 3
 | `examples/penny/` | The full penny short: animate.py (all 6 shots), script, lines, word timings, caption spec |
 
 ## Install
-1. Copy this folder to `~/.claude/skills/explainer-3d-short/`.
-2. Install Blender 5.x + the MPFB extension with its asset packs, the Blender MCP (Sketchfab enabled), ffmpeg, Xcode
-   command line tools (for `swiftc`).
-3. Put `ELEVENLABS_API_KEY=...` in `.env.local` next to your project folder.
-4. In Claude Code: *"Use the explainer short skill and make a short about ..."*.
+1. Copy this folder to `~/.codex/skills/explainer-3d-short/` for Codex or `~/.claude/skills/explainer-3d-short/` for Claude Code.
+2. For the Blender example, set up Blender 5.x, MPFB with asset packs, ffmpeg and ffprobe. The Swift caption helper needs the macOS command line tools. Board generation uses Pillow.
+3. Only when generating with ElevenLabs, set `ELEVENLABS_API_KEY` in the environment or in an untracked `.env.local` in the project directory.
+4. Ask the assistant to use the skill and specify the subject, format and any existing audio or motion assets.
 
 ## Build order inside Blender (project folder = `SHORT_ROOT`, code copied to `<project>/build/`)
 ```
@@ -52,4 +58,4 @@ Then `overlay_spec.py` → `overlay.swift` → `assemble.py`.
 - Assets used in the example (credit them in the video description): "New York City. Manhattan" by truekit (CC-BY),
   "Penny (Coin)" by Yanez-Designs (CC-BY). MPFB/MakeHuman assets follow their own licences (several are CC-BY).
 - Reference images are included for private style study only. Use them for the look, never for content.
-- ElevenLabs free plan does not allow commercial use.
+- Check the terms of the selected voice and sound assets for your intended use.

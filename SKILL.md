@@ -1,99 +1,60 @@
 ---
 name: explainer-3d-short
-description: Make a 30-40 s vertical (1080x1920, 30 fps) realistic-3D explainer short in the "Zack D. Films" style - one curious question or fact ("Can a coin dropped from a skyscraper kill you?"), a calm male narrator, big white word-group captions, semi-realistic 3D people and props in a clean bright world, one continuous gliding camera that dives from wide to macro and back, outline highlights instead of on-screen text. Built end to end by Claude with Blender (bpy, MPFB humans, Sketchfab assets), ElevenLabs voice/SFX and ffmpeg. Use when the user asks for a short "like Zack D Films", a 3D explainer/what-if short, "make the penny/coin video again", or says "use the explainer short skill".
+description: Plan, build and revise original Blender 3D explainer shorts, anatomy and engineering cutaways, incident reconstructions and cinematic character or fight scenes. Use for CurioFrame or Zack D Films style requests, the penny example, narration sync, Mixamo retargeting, ensemble blocking and shot review.
 ---
 
-# Realistic 3D explainer short (Blender + ElevenLabs + ffmpeg)
+# 3D explainers and cinematic scenes
 
-Proven on **"Can A Coin Dropped From A Skyscraper Kill You?"** (31.8 s, 954 frames, 6 shots, Liam voice), built in
-`<project>/penny/` (build code `penny/build/`, renders `penny/renders/`, final `penny/penny_short.mp4`). It went through
-3 strict reviewer rounds and 1 round of client notes; every lesson from those rounds is in this file and in
-`references/REVIEW_LOG.md`. Read this file fully before starting, then the reference files the step table points to.
+Start with the requested deliverable. A script, a test shot, a finished film and a repair each need a different amount of work. Preserve the requested runtime, language, aspect ratio, sound and approved material. Use reference media to study timing, lighting and staging. Keep study material private and create original shots, characters and scripts.
 
-The style reference is a channel studied privately (4 shorts frame by frame + 5 recent ones + thumbnails, in `references/`).
-- Those videos/frames are private study material. Never upload or publish them.
-- Never copy their scripts, characters, branding or shots. Story, characters and voice are always our own.
-- Never say the channel's name in a voice-over, caption or description.
+## Choose the workflow
 
-## Client rules (from the user who commissioned the penny short - apply by default)
-- **No on-screen text except the captions.** No "200 MPH", no labels, no arrows, no speed lines. To point at something,
-  use an outline highlight on the object (see `fx.py`).
-- **The sky never changes colour.** One constant bright blue for the whole film (no "dark sky = no air" tricks).
-- **No flicker, no glitchy transitions.** Dissolves or camera moves only; never xfade squeeze/slide (they read as render errors).
-- **Characters must not look flat**: lit with a key/rim/fill rig, expressive faces, real skin shading.
-- **Camera must feel designed**: eased, subject always readable, never drifting off the subject.
-- Clean, simple environment - "not AI slop". Real assets beat procedural boxes (procedural box cities were rejected twice).
-- English, ~30-40 s, ElevenLabs voice the user picks after an audition.
-- Run a strict reviewer subagent on test frames before every full render and on the final video.
+- **Narrated explainer.** Default to a 35–40 second English vertical short, 1080×1920 at 30 fps. Open on a short question and show the event on the first spoken line. Use a consistent bright outdoor sky for this look, expressive people, shaped light and captions as the only overlay. Use a tracked highlight for emphasis.
+- **Mechanism or incident.** Establish the real object and scale, show the cause changing it, then show the consequence. Keep a landmark in frame through a cutaway. Verify the model, sequence and measurements. State uncertainty when the evidence is disputed. End on the outcome the hook promised.
+- **Cinematic action.** Use the requested running time and composition. When the brief is purely visual, let the actors, environment, music and effects carry the story. Follow [ensemble motion](references/ENSEMBLE_MOTION.md) for Mixamo, full-body retargeting, simultaneous action, reactions, camera coverage and sound. Leave room for a whole movement to read.
+- **Revision.** Identify the faulty frames and preserve accepted sections. Adjust animation and camera keys around the cue, render the affected range with handles and check both joins. Preserve the playback speed and approved sound.
+
+## Production order
+
+1. **Lock the story and sound.** For factual work keep sources in the project. Use a supplied voice track first. Remove requested slates or spoken edits before extracting word times. For generated speech use the chosen voice, audition when needed and confirm any substitution. Skip voice setup for silent or score-only scenes.
+2. **Plan before Blender code.** Follow [shot planning](references/SHOT_PLANNING.md). Write a small table or CSV with duration, one visible change, camera move, exact cue frame and a readable end pose for every beat. Run [shot_check.py](templates/tools/shot_check.py) with the project rate to print timings and select preview frames. A continuous camera move can cover several beats.
+3. **Block and inspect.** Render a low-resolution animatic and contact sheet from the plan before fine detail. Check the start, approach, cue, hold and final frame at thumbnail size. Play at delivery speed with actual sound and any captions. Fix competing actions, sliding feet, hidden subjects, camera lag and late reveals here. One readable event can involve several moving actors.
+4. **Develop the look.** Test the widest view, closest detail and hardest crossing through the actual lens. Use real scale, articulated parts and intact materials. Separate foreground, action and background by depth, value and light. Ground assets with shadows and environmental reflections. Protect detail on skin, eyes, fabric and metal. Reject broken imports and visible tile edges.
+5. **Animate.** Match gaze, weight shift and expression to the cause. Check shoulders, elbows, wrists, fingers, feet and props through reach, contact and release. Ease camera handoffs toward a visible target. Inspect the midpoint and first sharp landing. Treat fast short-form camera measurements as diagnostic hints. Hold a wider view when the performers already supply the motion.
+6. **Review before full render.** Check a moving sample at final shutter and lighting through the fastest move, strongest reaction and longest effect. Include a transition and the busiest group crossing. Review the boards and clips against the plan. When available and authorized, use an independent reviewer and recheck the fixes with the same reviewer. Otherwise run the review directly. Resolve visible errors before rendering the full sequence.
+7. **Render and edit.** Use background jobs with separate shot outputs. Keep consistent frame numbering across animation, edit, captions and SFX. Use a clean cut, matched motion or compatible dissolve. Layer continuous ambience, motivated effects and music around the main sound. Place transients on visible events and let the final picture and sound resolve.
+8. **Verify the export.** Check the encoded video at speed with sound, compare the cue sheets and scrub suspect intervals. Verify dimensions, frame rate, decoded count, timestamps and audio duration. Recheck all repaired joins. Give the user the finished file, relevant credits and any remaining limitations. Distinguish automated checks, sampled review and full playback.
 
 ## CurioFrame production preferences
 
-- Aim for 35–40 seconds unless the brief specifies another length. Open on one short question and show the physical event it describes on the first spoken line.
-- A supplied narration or selected voice takes priority over the audition workflow below. Time actions and caption phrases against the actual recording. Move the camera keyframes or re-render the affected passage to fix sync. Preserve natural playback speed. Confirm a voice substitution with the user before treating it as final.
-- Reveal a mechanism inside the original subject. Keep the IV dressing in view as the forearm reveals the vein, or keep the earcup visible as its shell reveals the microphone and driver. Track highlights to the moving anatomy or components. Show the initiating event, the response, then its perceptible result.
-- Ease the camera toward a specific visible target during each handoff. Inspect the midpoint as well as both endpoints at phone size. A move from wrist to head should follow the arm and shoulder and reach the head on the relevant word.
-- Give each person a distinct silhouette and a reaction with a visible onset and release. Inspect shoulder, elbow, wrist, fingers and prop contact during reach, hold and release. Check lighting on faces and hands in the final framing.
-- For CurioFrame shorts, place the existing channel wordmark on a believable object such as an IV dressing or earcup. Review its size, perspective and legibility in the encoded video.
-- When the effect is audible, synchronize the demonstration with the picture. For active noise cancellation, let viewers hear the steady rumble diminish at the listener’s ear while a different cabin sound remains audible.
-- Review the actual captioned export with sound. When revising a short, reuse approved frames and the supplied mix wherever possible, then check both boundaries of each replacement shot.
+- Keep captions concise and clear of faces, relevant hands and moving parts. For CurioFrame branding, place the existing wordmark on a plausible surface and check its perspective and legibility after encoding.
+- Keep the original subject recognizable through a reveal. A dressing can remain visible as the forearm reveals the vein. The earcup can stay in view while its shell reveals the microphone and driver. Attach the highlights to the moving geometry.
+- For audible effects, demonstrate the change in the mix. For example, let the steady rumble fade at the listener’s ear while a different cabin sound remains audible.
+- For a fast narrated short, review stretches longer than 1–1.5 seconds without a visible change. A reveal, silhouette change or expression can carry a beat without a cut. For action, judge group geography and continuity at normal speed.
 
 ## Step table (read the right file before each step)
 | Step | Read |
 |---|---|
+| Shot plan, preview sheets, causal reveals and edit checks | [Shot planning](references/SHOT_PLANNING.md) |
+| Mixamo, ensemble action, expressions, contacts and sound design | [Ensemble motion](references/ENSEMBLE_MOTION.md) |
 | Topic, script, voice, pace, captions, sound | `references/SCRIPT_VOICE_AUDIO.md` |
 | Look of the channel (measured numbers) | `references/STYLE_BIBLE.md`, then `references/STYLE_MEASURED.md` for detail |
-| **Current (2025-26) channel style: faster camera, follow-throughs, MetaHuman acting, emissive highlights** | `references/STUDY_SET2.md` + `references/images/set2/` - read before planning shots; the penny short matches the older, slower style |
+| Additional short-form camera and acting examples | `references/STUDY_SET2.md` + `references/images/set2/` |
 | Shot structure of real examples, frame by frame | `references/SHOT_BY_SHOT.md`, sheets in `references/sheets/` |
 | Camera moves, framing, easing, transitions | `references/CAMERA.md` |
 | People: build, skin, hair, faces, acting, light rig | `references/CHARACTERS.md` |
 | World: city, sky, haze, props, placement, lighting | `references/ENVIRONMENT_LIGHTING.md` |
-| What reviewers/client rejected and the fixes | `references/REVIEW_LOG.md` (check it before EVERY render) |
+| What reviewers/client rejected and the fixes | `references/REVIEW_LOG.md` for the narrated example |
 | Images to compare against | `references/images/` (see list at the bottom) |
 
-## Needs
-- Blender 5.x (tested 5.3) with the **MPFB** extension and its asset packs (skins, clothes, hair). Blender MCP connected
-  (execute code, look, Sketchfab search/import). Sketchfab enabled in the MCP; Tripo/Hyper3D generation only if the user
-  has credits (both failed with "insufficient funds" on the penny short - do not plan around them).
-- ffmpeg/ffprobe, yt-dlp (study only), Swift (`swiftc`, macOS) for the caption overlay and contact sheets.
-- ElevenLabs key in `.env.local` (`ELEVENLABS_API_KEY=...`) in the project or its parent. Never print or commit it.
-  Free keys: premade voices only, and no commercial licence - tell the user.
-- Blender's bundled Python has numpy: use `/Applications/Blender.app/Contents/Resources/<ver>/python/bin/python3.13 -I`
-  for analysis scripts. Add `SSL_CERT_FILE=/etc/ssl/cert.pem` when it calls HTTPS.
+## Tools and worked example
 
-## Pipeline
-1. **Topic + facts.** One question a viewer can picture, answered by one physical cause; hard objects beat faces/skin
-   (cheaper to make look good). Fact-check with a real source and keep it in `script.md`. Ideas that suit the method:
-   airplane window hole, round manhole covers, pen-cap hole, Roman arch keystone, jeans coin pocket, coin from a skyscraper.
-2. **Script** (70-110 words, 30-38 s). Formula and the four transcribed reference scripts: `SCRIPT_VOICE_AUDIO.md`.
-   Split into `lines.json`, one line per beat/shot (5-6 lines).
-3. **Voice.** `templates/audio/eleven.py audition "<hook line>"` → measure pitch/pace, let the user pick (they picked
-   **Liam**, `TX3LPaxmHKxFdv7VOQHJ`). `tts <voice>`, then `tighten` (cuts pauses > 0.30 s, loudnorm -12 LUFS) →
-   `audio/vo.wav`, `words.json`, `segments.json` (frame ranges per line). Everything is timed to `words.json`.
-4. **Shot plan** in `script.md`: per line → frames, picture, camera move + easing preset, what the object does, which
-   word triggers it (reaction lands 0-3 frames before its word). Max ~6 shots; one place per shot.
-5. **World** (`templates/blender/`): `scene_setup.py` (render, sky, sun), then import a real city/set from Sketchfab and
-   place a clean hero building + plaza with `world.py`/`set_build.py` patterns, `look2.py` (city to the horizon + haze),
-   `look3.py` (constant sky, grade, skin, character light rig). See `ENVIRONMENT_LIGHTING.md`.
-6. **Props.** Sketchfab for recognisable real objects (penny: "Penny (Coin)" by Yanez-Designs); build simple hard props in
-   code when imports are broken (the imported pen had a fully transparent barrel → rebuilt in `props.py`).
-   Normalise every import: join meshes, PCA-align, centre, real-world size (penny 19 mm, pen 148 mm).
-7. **People** (`people.py` → `make()`): MPFB human with game_engine rig, face shape keys, recoloured clothes, height
-   normalised, feet on the ground. Pose with `rigging.py` (IK arm targets, hand orientation, finger curls).
-8. **Animate** (`examples/penny/animate.py` is the full worked example): one collection + camera per shot (`SH_<shot>`,
-   `CAM_<shot>`) with 8-frame handles, objects keyed every frame (linear keys, no Bezier overshoot), cameras aimed with
-   `framing.frame_point()` so the subject sits exactly where you want it in frame. `shots.use("<shot>")` switches.
-9. **Look checks.** `mcp look` frames strips while building; then a background render of ~20 frames across all shots
-   (`render_shots.py frames`), composited with the captions, tiled into one board → **reviewer subagent** (prompt in
-   `REVIEW_LOG.md`). Fix, re-render the board, repeat until the verdict has no "a normal viewer would notice" items.
-10. **Render** each shot in background Blender (`render_shots.py shot <S>`), ~2-11 s/frame on an M-series Mac with EEVEE
-    (about 35-45 min for 954 frames). Never render through the user's open Blender window.
-11. **Edit** (`templates/edit/`): `overlay_spec.py` → `overlay.json` (caption groups), `overlay.swift` → transparent
-    caption PNGs, `assemble.py` → shots joined with dissolves centred on the cuts, captions on top, grade, voice + looped
-    music bed -21 dB + SFX at their frames, loudnorm -12 LUFS / -1 dBTP, H.264 CRF 16.
-12. **QA + final review.** Every-6th-frame contact sheets of the MP4 → look yourself → reviewer subagent → fix → deliver
-    with SendUserFile. State plainly what was not checked (you cannot listen to the audio).
+- The [penny example](examples/penny/) runs 954 frames across six shots at 30 fps. Its shot names, paths, fps, dimensions, mix and frame ranges are project settings. Adapt those values together before reusing the templates. Keep render handles outside the edit intervals.
+- Use Blender in the background with [scene templates](templates/blender/) for layout and rendering. MPFB and its asset packs support the supplied character example. Use Blender MCP or available asset libraries when useful. Verify asset access and credits before relying on a service. Preserve pivots and armatures during import.
+- [eleven.py](templates/audio/eleven.py) supports auditions, generation and alignment. Keep keys in the environment or an untracked local file. [Edit templates](templates/edit/) include a Swift caption renderer for macOS and an ffmpeg assembly example. Use ffprobe for export checks.
+- [Blocking examples](examples/blocking/) cover a narrated reveal and an ensemble scene. The plan checker uses Python 3.9+. Boards need Pillow. [motion.py](templates/tools/motion.py) uses NumPy and a portrait sampling grid. Adapt its grid to the delivery shape for landscape footage.
 
-## Final look values (penny short after all review rounds)
+## Archived look values (penny short after all review rounds)
 - **Render:** EEVEE, 1080x1920, 30 fps, motion blur shutter 0.5, raytracing on, TAA 32, AgX view + **"AgX - Punchy"**
   look, exposure -0.15. Light post grade in ffmpeg `eq=contrast=1.08:saturation=1.18` (skip if Punchy already applied).
 - **Sky (world shader):** camera sees a vertical gradient horizon `#8fd0f7` → zenith `#1f8fe6`; what lights the scene is
@@ -152,13 +113,6 @@ The style reference is a channel studied privately (4 shorts frame by frame + 5 
 - Teeth bared = fear; "puzzled" is brows up + slight open mouth + squint, no teeth.
 - Half a head cropped at the frame edge during a reaction - frame the face in the upper middle with `frame_point`.
 - Dark square props seen from above (soil, vents) read as holes/blotches.
-
-## Look-match loop (reuse for any "make it look like X")
-1. Measure the reference first (frames every 1-3, camera motion CSV with `templates/tools/motion.py`, colours sampled).
-2. Build with real assets, render a board of ~20 frames across all shots with final captions.
-3. Strict reviewer subagent (general-purpose) with the board + reference boards → verdict + numbered fixes + keep list.
-4. Fix, re-board, resume the SAME reviewer agent with SendMessage (it keeps context and checks its own earlier list).
-5. Full render only when the reviewer has nothing a normal viewer would notice; review the final MP4 sheets again.
 
 ## Images (references/images/)
 - `reference_style/`: openings of 4 reference shorts, key frames per short, transitions frame by frame, gunshot/hit and

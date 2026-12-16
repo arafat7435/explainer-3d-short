@@ -1,6 +1,6 @@
 # Review log - every rejection on the penny short and its fix
 
-Use this as the pre-render checklist. Boards: `images/our_progress/`.
+Use the checklist below for the original bright vertical explainer. For other formats, follow the current [shot plan](SHOT_PLANNING.md) and adapt the checklist to the brief. For group scenes, check [ensemble motion](ENSEMBLE_MOTION.md) in real time. The archived boards are in `images/our_progress/`.
 
 ## Client notes
 | Round | Note (client) | Fix |
@@ -35,7 +35,7 @@ was cropped → brows up/slight open/squint, `frame_point` on head; no speed sen
 thicker shell (scale .4); green shrub "lime" → removed; air lines through coin → radius +6 mm; hair helmet → open
 (needs hair cards).
 
-## Pre-render checklist
+## Pre-render checklist for the penny example
 - [ ] Hero subject ≥ 6 % of frame height in every frame; never leaves frame (print `world_to_camera_view` per shot).
 - [ ] Sky identical in every shot; no animated world nodes (`world.node_tree.animation_data` is None).
 - [ ] No text, arrows or lines except captions.
